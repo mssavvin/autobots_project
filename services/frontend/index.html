@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ImageClear</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ── СТРАНИЦА АВТОРИЗАЦИИ ── -->
+<div id="page-auth" class="page active">
+  <div class="auth-layout">
+    <div class="auth-brand">
+      <div class="brand-logo">IC</div>
+      <h1 class="brand-name">ImageClear</h1>
+      <p class="brand-desc">Восстановление и обработка изображений через нейросеть</p>
+    </div>
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button class="tab-btn active" id="tab-login" onclick="switchTab('login')">Вход</button>
+        <button class="tab-btn" id="tab-register" onclick="switchTab('register')">Регистрация</button>
+      </div>
+      <div id="auth-msg" class="msg hidden"></div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" id="authEmail" class="form-input" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Пароль</label>
+        <input type="password" id="authPassword" class="form-input" placeholder="••••••••">
+      </div>
+      <button class="btn-primary" id="auth-submit-btn" onclick="submitAuth()">Войти</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── ГЛАВНАЯ СТРАНИЦА ── -->
+<div id="page-main" class="page">
+
+  <!-- Шапка -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <div class="brand-logo small">IC</div>
+        <span class="brand-name-small">ImageClear</span>
+      </div>
+      <div class="header-user">
+        <span id="header-email" class="user-email"></span>
+        <button class="btn-ghost" onclick="logout()">Выйти</button>
+        <button class="btn-ghost small" onclick="toggleTheme()" title="Переключить тему">◑</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Навигация -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <button class="nav-btn active" id="nav-upload" onclick="showSection('upload')">Загрузка</button>
+      <button class="nav-btn" id="nav-history" onclick="showSection('history')">История</button>
+    </div>
+  </nav>
+
+  <main class="main-content">
+
+    <!-- ── СЕКЦИЯ ЗАГРУЗКИ ── -->
+    <section id="section-upload" class="section active">
+      <div class="section-header">
+        <h2 class="section-title">Загрузить фото</h2>
+        <p class="section-sub">До 3 изображений за раз · JPEG, PNG, WebP · до 10 МБ каждое</p>
+      </div>
+
+      <div id="drop-zone" class="drop-zone" onclick="document.getElementById('fileInput').click()" ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event)">
+        <div class="drop-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+        </div>
+        <p class="drop-text">Перетащите фото сюда или <span class="drop-link">выберите файлы</span></p>
+        <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" multiple style="display:none">
+      </div>
+
+      <div id="preview-area" class="preview-area hidden"></div>
+
+      <div id="upload-msg" class="msg hidden"></div>
+
+      <button class="btn-primary" id="upload-btn" onclick="upload()" style="display:none">
+        <span id="upload-btn-text">Обработать</span>
+      </button>
+
+      <!-- Статус задачи -->
+      <div id="task-block" class="task-block hidden">
+        <div class="task-header">
+          <span class="task-label">Задача</span>
+          <span id="task-id-label" class="task-id"></span>
+        </div>
+        <div id="task-status-bar" class="status-bar">
+          <div class="status-dot processing"></div>
+          <span id="task-msg-text">Обрабатывается...</span>
+        </div>
+        <div id="results-list" class="results-list"></div>
+      </div>
+    </section>
+
+    <!-- ── СЕКЦИЯ ИСТОРИИ ── -->
+    <section id="section-history" class="section">
+      <div class="section-header">
+        <h2 class="section-title">История задач</h2>
+        <button class="btn-ghost small" onclick="loadHistory()">Обновить</button>
+      </div>
+      <div id="history-msg" class="msg hidden"></div>
+      <div id="history-list" class="history-list"></div>
+    </section>
+
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
